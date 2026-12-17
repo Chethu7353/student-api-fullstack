@@ -1,0 +1,155 @@
+.enroll-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.enroll-card-banner {
+  background: var(--nptel-rose-bg);
+  padding: 0.9rem 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid #fbcfe8;
+}
+
+.enroll-banner-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 0.45rem;
+  background: var(--nptel-crimson);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-grid;
+  place-items: center;
+}
+
+.enroll-banner-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.enroll-card-body {
+  padding: 1.35rem;
+}
+
+.enroll-card-body h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.enroll-subtitle {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-block-end: 1.05rem;
+}
+
+.form-field label {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: max(1rem, 1em);
+}
+
+.form-field input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger);
+  background-color: #fef2f2;
+}
+
+.form-field input:user-valid {
+  border-color: var(--success);
+}
+
+.field-error {
+  display: none;
+  font-size: 0.84rem;
+  color: var(--danger);
+}
+
+.form-field input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: block;
+}
+
+.marks-fieldset {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface-muted);
+  padding: 0.9rem;
+  margin: 0 0 1.2rem;
+}
+
+.marks-fieldset legend {
+  padding-inline: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.marks-row {
+  display: grid;
+  grid-template-columns: 1fr 88px auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.marks-row input {
+  min-height: 42px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: max(1rem, 1em);
+}
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.55rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-status.is-success {
+  background: var(--nptel-teal-bg);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.form-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.submit-full {
+  width: 100%;
+}

@@ -1,0 +1,80 @@
+:root {
+  --bg: #faf9f5;
+  --surface: #ffffff;
+  --surface-muted: #f4f3ee;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --text: #18181b;
+  --text-muted: #71717a;
+  --nptel-crimson: #9f1239;
+  --nptel-crimson-hover: #881337;
+  --nptel-rose-bg: #fce7f3;
+  --nptel-teal: #059669;
+  --nptel-teal-bg: #d1fae5;
+  --nptel-orange: #f97316;
+  --nptel-orange-bg: #ffedd5;
+  --nptel-violet: #7c3aed;
+  --nptel-violet-bg: #ede9fe;
+  --nptel-lime: #65a30d;
+  --nptel-lime-bg: #ecfccb;
+  --nptel-pink: #db2777;
+  --nptel-amber: #d97706;
+  --nptel-amber-bg: #fef3c7;
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --success: #15803d;
+  --radius: 1rem;
+  --shadow: 0 4px 18px rgba(24, 24, 27, 0.05);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(24, 24, 27, 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--nptel-crimson);
+  outline-offset: 2px;
+}

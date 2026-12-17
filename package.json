@@ -1,0 +1,9 @@
+{
+  "name": "student-api-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs both student-api backend (3001) and react-portfolio frontend (5173)",
+  "scripts": {
+    "start": "node start-all.js"
+  }
+}
