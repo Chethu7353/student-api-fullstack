@@ -10,6 +10,7 @@ const studentRoutes = require('./routes/studentRoutes');
 const authRoutes = require('./routes/authRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 
 // B6 Security layers + B1 Express middleware
@@ -102,7 +103,7 @@ async function connectDB() {
   }
 
   try {
-    await mongoose.connect(uri, { serverSelectionTimeoutMS: 2500 });
+    await mongoose.connect(uri, { serverSelectionTimeoutMS: 10000 });
     console.log('Connected to MongoDB');
   } catch (err) {
     if (useMemory === 'auto') {
