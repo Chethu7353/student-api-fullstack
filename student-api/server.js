@@ -1,5 +1,7 @@
 require('dotenv').config();
 
+const fs = require('node:fs');
+const path = require('node:path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -14,7 +16,16 @@ app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3001;
 
 // B6 Security layers + B1 Express middleware
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        'img-src': ["'self'", 'data:']
+      }
+    }
+  })
+);
 app.use(
   cors({
     origin: process.env.CORS_ORIGIN
@@ -45,6 +56,27 @@ app.get('/health', (_req, res) => {
 // Routes (B3, B4, B5)
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
+
+// JSON 404 handler for unknown API routes
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route ${req.method} ${req.originalUrl} not found`
+  });
+});
+
+// Serve built React frontend at "/" when react-portfolio/dist is present
+const frontendDist = path.join(__dirname, '..', 'react-portfolio', 'dist');
+const frontendIndex = path.join(frontendDist, 'index.html');
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendDist));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path === '/health') {
+      return next();
+    }
+    return res.sendFile(frontendIndex);
+  });
+}
 
 // 404 handler for unknown routes
 app.use((req, res) => {

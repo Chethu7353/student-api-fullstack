@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: student-api
     plan: free
-    buildCommand: npm install
+    buildCommand: npm install && npm --prefix ../react-portfolio install --include=dev && npm --prefix ../react-portfolio run build
     startCommand: npm start
     healthCheckPath: /health
     envVars:
@@ -22,20 +22,3 @@ services:
         value: 7d
       - key: JWT_REFRESH_EXPIRES_IN
         value: 30d
-
-  - type: web
-    name: student-portfolio-ui
-    runtime: static
-    rootDir: react-portfolio
-    buildCommand: npm install && VITE_API_URL="https://$BACKEND_HOST" npm run build
-    staticPublishPath: dist
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: BACKEND_HOST
-        fromService:
-          type: web
-          name: student-api
-          property: host
